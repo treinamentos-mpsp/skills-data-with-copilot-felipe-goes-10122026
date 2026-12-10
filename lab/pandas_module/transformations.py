@@ -41,13 +41,14 @@ def add_rating_category(df: pd.DataFrame) -> pd.DataFrame:
     """Adicione a coluna ``rating_category`` com as faixas: "Baixa" (< 85),
     "Média" (85 a 90) e "Alta" (> 90). Dica: use ``pd.cut``."""
     result = df.copy()
+    rating = pd.to_numeric(result["rating"], errors="coerce")
     result["rating_category"] = pd.cut(
-        result["rating"],
+        rating,
         bins=[-float("inf"), 85, 90, float("inf")],
         labels=["Baixa", "Média", "Alta"],
         right=False,
     )
-    result.loc[result["rating"] == 90, "rating_category"] = "Média"
+    result.loc[rating == 90, "rating_category"] = "Média"
     return result
 
 
